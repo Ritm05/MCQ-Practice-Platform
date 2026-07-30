@@ -1,0 +1,36 @@
+package com.ritwika.mcqplatform.controller;
+
+
+import com.ritwika.mcqplatform.repository.SubjectRepository;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
+
+
+
+@Controller
+public class DashboardController {
+
+
+    @Autowired
+    private SubjectRepository subjectRepository;
+
+
+
+    @GetMapping("/dashboard")
+    public String dashboard(Model model) {
+
+
+        model.addAttribute(
+                "subjects",
+                subjectRepository.findAll()
+        );
+
+
+        return "dashboard";
+
+    }
+
+}
